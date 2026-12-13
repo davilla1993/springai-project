@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: springai
+  ai:
+    model:
+      chat: openai
+      replay-reasoning-content: false
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        model: openai/gpt-oss-120b
