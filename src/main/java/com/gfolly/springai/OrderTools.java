@@ -1,6 +1,7 @@
 package com.gfolly.springai;
 
 import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -24,7 +25,7 @@ public class OrderTools {
 
     @Tool(description = "Look up an order by its ID for example 1-1001 and return the product, " +
             "price and status")
-    public String lookUpOrder(String orderId){
-        return orders.get(orderId);
+    public String lookUpOrder(@ToolParam(description = "The order ID for example 1-1001") String orderId){
+        return orders.getOrDefault(orderId.trim().toUpperCase(), "No order ID" + orderId);
     }
 }
