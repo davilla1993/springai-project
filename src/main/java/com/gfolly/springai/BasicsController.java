@@ -54,7 +54,7 @@ public class BasicsController {
                 .entity(CustomerRequest.class);
     }
 
-    @GetMapping("/api/agents")
+    @GetMapping("/api/agent")
     public String agent(@RequestParam String message) {
         return orderAgent.answer(message);
     }
